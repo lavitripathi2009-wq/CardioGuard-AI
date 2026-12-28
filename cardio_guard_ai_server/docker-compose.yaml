@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: cardio_guard_ai
+      POSTGRES_PASSWORD: "fJMhMVhnGUcKyIz1kL7KB-6cwJAwz2gk"
+    volumes:
+      - cardio_guard_ai_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: cardio_guard_ai_test
+      POSTGRES_PASSWORD: "Z4M8s--AvSOLQXHgcPCNEO-FTWYdZp4H"
+    volumes:
+      - cardio_guard_ai_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  cardio_guard_ai_data:
+  cardio_guard_ai_test_data:

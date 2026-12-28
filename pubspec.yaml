@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - cardio_guard_ai_client
+  - cardio_guard_ai_server
+  - cardio_guard_ai_flutter
+
